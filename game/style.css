@@ -1,0 +1,143 @@
+/* style.css — Senja Circuit interface: warm sunset chrome kept off the road. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1a0f1e; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#stage { position: relative; width: 1280px; height: 720px; max-width: 100vw; max-height: 100vh; }
+#game { display: block; width: 100%; height: 100%; background: #e8875a; }
+.hidden { display: none !important; }
+
+/* HUD: top bar left, speed bottom-right, minimap bottom-left — off the road. */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.hud-box {
+  position: absolute;
+  top: 14px;
+  background: rgba(12, 12, 20, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+#hud-lap { left: 14px; color: #ffd166; }
+#hud-pos { left: 168px; color: #fff; }
+#hud-time { left: 268px; color: #9be7ff; font-variant-numeric: tabular-nums; }
+#hud-best { left: 448px; color: #c9f7c5; font-size: 15px; padding-top: 12px; }
+#hud-speed-wrap {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  background: rgba(12, 12, 20, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 6px 16px;
+  text-align: right;
+}
+#hud-speed { font-size: 44px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+#hud-speed-wrap .unit { font-size: 15px; font-weight: 700; color: #ffd166; margin-left: 6px; }
+#minimap {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(12, 12, 20, 0.66);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+}
+#hud-msg {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ffd166;
+  text-shadow: 0 4px 0 rgba(0,0,0,0.35), 0 0 32px rgba(255, 180, 80, 0.8);
+}
+
+/* Countdown numerals. */
+#countdown {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 150px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 0 48px rgba(255, 180, 80, 0.9);
+}
+#countdown.go { color: #7dff8a; }
+
+/* Menu + results overlays. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: linear-gradient(180deg, rgba(26, 10, 30, 0.55), rgba(26, 10, 30, 0.82));
+  text-align: center;
+  padding: 24px;
+}
+.overlay h1 {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #ffd166;
+  text-shadow: 0 4px 0 #b34700, 0 8px 24px rgba(0,0,0,0.6);
+}
+.tagline { font-size: 19px; color: #ffe9c9; max-width: 620px; }
+.drivers { display: flex; flex-direction: column; gap: 6px; font-size: 16px; font-weight: 600; }
+.drivers i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border: 1px solid rgba(255,255,255,0.6);
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #1a0f1e;
+  background: linear-gradient(180deg, #ffd166, #ff9d00);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 34px;
+  box-shadow: 0 4px 0 #b34700, 0 8px 20px rgba(0,0,0,0.45);
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b34700; }
+button.small { font-size: 14px; padding: 8px 18px; background: rgba(255,255,255,0.16); color: #fff; box-shadow: none; border: 1px solid rgba(255,255,255,0.4); }
+.keys { font-size: 14px; color: #d8c9e8; }
+#finish-rows { display: flex; flex-direction: column; gap: 8px; min-width: 480px; }
+.finish-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.finish-row.me { background: rgba(255, 209, 102, 0.28); border: 2px solid #ffd166; }
+.finish-row .pos { width: 52px; text-align: left; color: #ffd166; }
+.finish-row .dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.6); }
+.finish-row .nm { flex: 1; text-align: left; }
+.finish-row .tm { font-variant-numeric: tabular-nums; }
+.finish-row .bt { color: #c9f7c5; font-size: 14px; }
